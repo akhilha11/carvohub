@@ -1,0 +1,16 @@
+{
+  "name": "@car-consultant/scraper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scraper": "node --loader ts-node/esm src/index.ts"
+  },
+  "dependencies": {
+    "@car-consultant/shared": "workspace:*",
+    "playwright": "^1.44.0"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2"
+  }
+}

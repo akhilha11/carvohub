@@ -1,0 +1,22 @@
+{
+  "name": "@car-consultant/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --loader ts-node/esm src/index.ts"
+  },
+  "dependencies": {
+    "@car-consultant/agents": "workspace:*",
+    "@car-consultant/db": "workspace:*",
+    "@car-consultant/decision-engine": "workspace:*",
+    "@car-consultant/llm-adapter": "workspace:*",
+    "@car-consultant/shared": "workspace:*",
+    "fastify": "^4.28.1",
+    "pino": "^9.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "car-consultant",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.12.1",
+  "scripts": {
+    "dev": "pnpm -C apps/api dev",
+    "scraper": "pnpm -C apps/scraper scraper",
+    "db:up": "docker-compose up -d db && pnpm -C packages/db prisma:migrate && pnpm -C packages/db prisma:seed",
+    "test": "pnpm -C packages/decision-engine test"
+  }
+}
