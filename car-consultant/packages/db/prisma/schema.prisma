@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model UsedListing {
+  id          String   @id
+  source      String
+  url         String
+  title       String
+  city        String
+  priceInr    Int
+  model       String
+  variant     String?
+  year        Int
+  km          Int
+  ownerCount  Int
+  sellerType  String
+  postedAt    DateTime
+  createdAt   DateTime @default(now())
+  priceHistory UsedPriceHistory[]
+}
+
+model UsedPriceHistory {
+  id         String   @id @default(cuid())
+  listingId  String
+  observedAt DateTime
+  priceInr   Int
+  listing    UsedListing @relation(fields: [listingId], references: [id])
+}
+
+model NewVariant {
+  id            String   @id
+  oem           String
+  model         String
+  variant       String
+  city          String
+  exShowroomInr Int
+  transmission  String
+  fuel          String
+  createdAt     DateTime @default(now())
+}
+
+model DealerQuote {
+  id             String   @id @default(cuid())
+  variantId      String
+  city           String
+  basePriceInr   Int
+  handlingFeeInr Int?
+  insuranceInr   Int?
+  accessoriesInr Int?
+  warrantyInr    Int?
+  servicePackInr Int?
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+model Session {
+  id        String   @id
+  lastAgent String?
+  slots     Json
+  updatedAt DateTime @updatedAt
+}
